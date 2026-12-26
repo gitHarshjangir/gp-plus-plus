@@ -28,9 +28,9 @@ nothing you say leaves your PC.
 
 ## Get it
 
-1. Download both files from the [latest release](https://github.com/gitHarshjangir/gp-plus-plus/releases/latest): `GP++` (the program) and
-   `GP++-voice` (the speech models, about 1 GB). Without the second one everything works except speaking.
-2. Unzip both into the same folder. The folder `voice` has to be next to `GP++.exe`.
+1. Download both files from the [latest release](https://github.com/gitHarshjangir/gp-plus-plus/releases/latest): `gp-plus-plus-0.8.0.zip`
+   (the program) and `gp-plus-plus-voice.zip` (the speech models, 1 GB). Without the second one everything works except speaking.
+2. Unzip both, and move the folder `voice` next to `GP++.exe`.
 3. Plug in a controller and double-click `GP++.exe`.
 
 Windows will say "Windows protected your PC", because the program is not signed. Choose `More info`, then `Run anyway`. If you would rather
@@ -208,6 +208,7 @@ For the voice, put the folder `voice` from the release into `dist`.
 | `tools/build_studio.py` | Works out the light of a photo studio for them (`gpp/assets/studio.npz`) |
 | `tools/build_sounds.py` | Makes every sound (`gpp/assets/sounds.npz`); none is recorded or taken from anywhere |
 | `tools/build_exe.py`, `tools/gpp.spec`, `tools/hooks/` | Makes `dist\GP++.exe` |
+| `tools/pack.py`, `licenses/` | Packs the EXE and the voice files for a release, each with the licences it needs |
 
 ## Test and build
 
