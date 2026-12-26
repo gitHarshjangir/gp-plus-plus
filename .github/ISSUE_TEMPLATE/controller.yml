@@ -1,0 +1,31 @@
+name: I tried a controller
+description: Say how GP++ gets on with your controller, whether it worked or not
+title: "Controller: "
+labels: [controller]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Which controller is it?
+      placeholder: DualSense, Xbox Series pad, a no-name USB pad ...
+    validations:
+      required: true
+  - type: dropdown
+    id: how
+    attributes:
+      label: How was it connected?
+      options: [USB cable, Bluetooth, USB receiver]
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: How did it go?
+      options: [Everything works, Some buttons do not work, GP++ does not see it]
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: What did you notice?
+      description: The last lines of %APPDATA%\GP++\log.txt help. Nothing you said or typed is in that file.

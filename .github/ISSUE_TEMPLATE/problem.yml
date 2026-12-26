@@ -1,0 +1,26 @@
+name: Something went wrong
+description: A button does the wrong thing, GP++ closes, the voice writes nonsense ...
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Which program was in front?
+      placeholder: Claude, Chrome, File Explorer ...
+  - type: input
+    id: version
+    attributes:
+      label: Which version of GP++?
+      placeholder: 0.8.0 (right click GP++.exe, Properties, Details)
+  - type: textarea
+    id: log
+    attributes:
+      label: The last lines of the log
+      description: They are in %APPDATA%\GP++\log.txt. Nothing you said or typed is in that file.
+      render: text

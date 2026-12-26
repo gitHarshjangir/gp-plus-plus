@@ -1,0 +1,4 @@
+{
+ "name": "Start menu",
+ "exe": ["searchhost.exe", "startmenuexperiencehost.exe", "shellexperiencehost.exe"]
+}

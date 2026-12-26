@@ -1,0 +1,3 @@
+# To make GP++.exe as well.
+-r requirements.txt
+pyinstaller==6.22.3

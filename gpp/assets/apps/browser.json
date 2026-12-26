@@ -1,0 +1,4 @@
+{
+ "exe": ["chrome.exe", "msedge.exe", "firefox.exe", "brave.exe", "opera.exe", "vivaldi.exe"],
+ "menu": ["tab.new", "page.find", "page.refresh", "tab.close", "prompts", "pc", "all", "page.back"]
+}

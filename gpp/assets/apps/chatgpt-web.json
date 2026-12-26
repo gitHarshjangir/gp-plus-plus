@@ -1,0 +1,7 @@
+{
+ "from": "the website has the same shortcut for a new chat as the program, and no other",
+ "name": "ChatGPT",
+ "sites": ["ChatGPT"],
+ "keys": {"chat.new": "ctrl shift o"},
+ "menu": ["chat.new", "page.find", "page.refresh", "tab.close", "prompts", "pc", "all", "page.back"]
+}

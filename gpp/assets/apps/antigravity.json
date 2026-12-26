@@ -1,0 +1,13 @@
+{
+ "from": "https://antigravity.google/docs/cheatsheet, December 2026",
+ "name": "Antigravity",
+ "ids": ["electron.app.Antigravity"],
+ "exe": ["antigravity.exe"],
+ "keys": {
+  "chat.new": "ctrl n", "chat.model": "ctrl slash", "chat.next": "alt down", "chat.previous": "alt up",
+  "chat.stop": "ctrl d", "chat.terminal": "ctrl j", "chat.search": "ctrl k", "chat.write": "ctrl l"
+ },
+ "menu": ["chat.new", "chat.model", "chat.search", "chat.terminal", "prompts", "pc", "all", "antigravity.proceed"],
+ "press": {"antigravity.proceed": ["Proceed", "Proceed chat_bubble"]},
+ "approve": [["Allow once", "Allow", "Approve", "Accept", "Confirm Browser Interaction", "Confirm"], ["Deny", "Reject", "Decline"]]
+}

@@ -1,0 +1,4 @@
+{
+ "from": "the menu for Windows itself; it opens from every other one, and nothing is recognised by it",
+ "menu": ["pc.start", "window.big", "window.right", "window.small", "window.desktop", "pc.lock", "window.left", "pc.screenshot"]
+}

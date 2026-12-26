@@ -1,0 +1,18 @@
+{
+ "from": "https://code.claude.com/docs/en/desktop, December 2026; the names of the buttons from version 19",
+ "name": "Claude",
+ "ids": ["Claude_pzs8sxrjxfjjc!Claude"],
+ "exe": ["claude.exe"],
+ "keys": {
+  "chat.new": "ctrl n", "chat.model": "ctrl shift i", "chat.effort": "ctrl shift e", "chat.permission": "ctrl shift m",
+  "chat.next": "ctrl tab", "chat.previous": "ctrl shift tab", "chat.stop": "esc", "chat.diff": "ctrl shift d",
+  "chat.terminal": "ctrl backtick", "chat.browser": "ctrl shift b"
+ },
+ "menu": ["chat.new", "chat.model", "claude.schedule", "claude.library", "prompts", "pc", "all", "claude.call"],
+ "press": {
+  "claude.schedule": ["Scheduled", "Schedule"],
+  "claude.library": ["Your library", "Library"],
+  "claude.call": ["Unmute", "Mute", "Talk to Claude"]
+ },
+ "approve": [["Allow once", "Allow", "Approve"], ["Deny", "Decline", "Keep planning"]]
+}

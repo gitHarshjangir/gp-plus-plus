@@ -1,0 +1,11 @@
+{
+ "from": "https://support.google.com/youtube/answer/7631406",
+ "name": "YouTube",
+ "sites": ["YouTube"],
+ "enter": "video.play",
+ "keys": {
+  "video.play": "k", "video.full": "f", "video.next": "shift n", "video.faster": "shift period", "video.slower": "shift comma",
+  "video.find": "slash", "video.captions": "c"
+ },
+ "menu": ["video.full", "video.next", "video.faster", "video.slower", "video.find", "pc", "all", "video.captions"]
+}

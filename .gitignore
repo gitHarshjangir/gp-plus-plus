@@ -1,0 +1,7 @@
+.venv/
+build/
+dist/
+__pycache__/
+*.pyc
+# Working notes, in Hinglish. They stay on the author's PC.
+/docs/

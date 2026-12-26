@@ -1,0 +1,7 @@
+{
+ "from": "nothing is open there, so its round menu is the one for Windows itself (pc.json)",
+ "name": "Desktop",
+ "exe": ["explorer.exe"],
+ "kinds": ["Progman", "WorkerW", "Shell_TrayWnd"],
+ "menu": ["pc.start", "window.big", "window.right", "window.small", "window.desktop", "pc.lock", "window.left", "pc.screenshot"]
+}

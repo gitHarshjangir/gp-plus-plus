@@ -1,0 +1,6 @@
+# To run GP++ from the code (Python 3.14, 64-bit Windows).
+PySide6_Essentials==6.12.1
+moderngl==5.13.0
+numpy==2.5.5
+ctranslate2==4.9.2
+pywhispercpp==1.5.1
