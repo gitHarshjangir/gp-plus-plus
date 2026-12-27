@@ -1071,8 +1071,9 @@ class Script:
             app.go("sound")
             levels.append(app.settings["sound"])
         self.check("the sound can be made softer and switched off", levels == ["full", "soft", "off"])
+        app.act.choose.emit("home", 1)  # which one it starts with depends on whether the practice is done
         self.heard.clear()
-        for way in ("dpad_left", "dpad_right", "dpad_right", "dpad_right"):  # from the first to the setup
+        for way in ("dpad_left", "dpad_right", "dpad_right", "dpad_right"):  # from the second to the first, then to the setup
             self.press(way)
         self.press("face_down")
         self.check("every step and every choice is heard", self.until(lambda: self.heard == ["move"] * 4 + ["open"], 1))
