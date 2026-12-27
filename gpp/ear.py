@@ -11,7 +11,9 @@ from __future__ import annotations
 
 import ctypes
 import math
+import mmap
 import os
+import struct
 import sys
 import threading
 from contextlib import contextmanager
@@ -23,6 +25,7 @@ import numpy as np
 from .mic import RATE
 
 MODEL = "hinglish-small-q8.bin"
+MARK = b"GP++ ear"  # stands before a model that lies inside GP++.exe; its length follows
 SHORT, WRITING, FULL = 256, 384, 1500  # how much room the model gets; 50 for each second. More is slower.
 BEAMS = 5
 THREADS = min(8, os.cpu_count() or 4)
@@ -40,12 +43,36 @@ class Fit(NamedTuple):
 
 
 def folder():
-    """Where the model lies: next to GP++.exe."""
+    """Where models lie as files of their own: next to GP++.exe."""
     if os.environ.get("GPP_VOICE"):
         return Path(os.environ["GPP_VOICE"])
     if getattr(sys, "frozen", False):
         return Path(sys.executable).parent / "voice"
     return Path(__file__).resolve().parent.parent / "dist" / "voice"
+
+
+def program_end(file):
+    """Where the program ends in an open EXE. Windows never looks at what lies behind it."""
+    file.seek(0x3C)
+    start = int.from_bytes(file.read(4), "little")
+    file.seek(start)
+    sign, _, sections, _, _, _, more, _ = struct.unpack("<4sHHIIIHH", file.read(24))
+    if sign != b"PE\0\0":
+        raise ValueError("not a program")
+    file.seek(start + 24 + more)
+    table = file.read(40 * sections)
+    return max(sum(struct.unpack_from("<II", table, 40 * n + 16)) for n in range(sections))  # length and place of each
+
+
+def inside(program):
+    """The model that tools/put_inside.py has put into GP++.exe, as (where it begins, its length), or None."""
+    try:
+        with open(program, "rb") as file:
+            file.seek(end := program_end(file))
+            mark, length = struct.unpack("<8sQ", file.read(16))
+    except (OSError, ValueError, struct.error):
+        return None
+    return (end + 16, length) if mark == MARK else None
 
 
 _hurries, _hurry_lock = [0], threading.Lock()
@@ -111,14 +138,18 @@ class Book:
 
 
 class Ear:
-    def __init__(self, path=None):
+    def __init__(self, path=None, program=None):
+        """The model is a file in the folder "voice" or, without one, the part of GP++.exe that holds it."""
+        if path is None and getattr(sys, "frozen", False):
+            program = sys.executable
         self.path = Path(path) if path else folder() / MODEL
+        self.program, self.inside = program, inside(program) if program else None
         self.ctx = None
         self.lock = threading.Lock()  # one thing at a time
 
     @property
     def there(self):
-        return self.path.is_file()
+        return self.path.is_file() or self.inside is not None
 
     @property
     def ready(self):
@@ -135,14 +166,29 @@ class Ear:
             self.pw = pw
             wish = pw.whisper_context_default_params()
             wish.use_gpu, wish.flash_attn = False, True
-            ctx = pw.whisper_init_from_file_with_params(str(self.path), wish)
+            ctx = self._open(pw, wish)
             if ctx is None:
-                raise OSError(f"{self.path} is damaged")
+                raise OSError("the voice model is damaged")
             self.end = pw.whisper_token_eot(ctx)
             self.start = [pw.whisper_token_sot(ctx), pw.whisper_token_lang(ctx, pw.whisper_lang_id("en")),
                           pw.whisper_token_transcribe(ctx), pw.whisper_token_not(ctx)]
             self.lib = self._library(ctx)
             self.ctx = ctx
+
+    def _open(self, pw, wish):
+        ctx = pw.whisper_init_from_file_with_params(str(self.path), wish) if self.path.is_file() else None
+        if ctx is not None or not self.inside:
+            return ctx
+        begin, length = self.inside
+        with open(self.program, "rb") as file, mmap.mmap(file.fileno(), 0, access=mmap.ACCESS_READ) as whole:
+            if len(whole) < begin + length:
+                return None
+            model = np.frombuffer(whole, "u1", length, begin)
+            wrap = ctypes.pythonapi.PyCapsule_New
+            wrap.restype, wrap.argtypes = ctypes.py_object, (ctypes.c_void_p, ctypes.c_char_p, ctypes.c_void_p)
+            ctx = pw.whisper_init_from_buffer_with_params(wrap(model.ctypes.data, None, None), length, wish)
+            del model  # the file can only be closed when nobody looks at it any more
+            return ctx
 
     def _library(self, ctx):
         """The Python package has no way to read the model's opinion of each next

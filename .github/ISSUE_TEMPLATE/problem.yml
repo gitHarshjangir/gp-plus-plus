@@ -17,7 +17,7 @@ body:
     id: version
     attributes:
       label: Which version of GP++?
-      placeholder: 0.8.0 (right click GP++.exe, Properties, Details)
+      placeholder: 0.8.1 (right click GP++.exe, Properties, Details)
   - type: textarea
     id: log
     attributes:

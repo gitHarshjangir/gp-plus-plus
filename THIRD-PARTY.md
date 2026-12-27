@@ -13,14 +13,14 @@ the voice files also contain the work of others. Their licence texts are in the 
 | [CTranslate2](https://github.com/OpenNMT/CTranslate2) | The careful listener | MIT |
 | [PyInstaller](https://github.com/pyinstaller/pyinstaller) | Puts all of it into one EXE | GPL-2.0, with an exception for the programs it makes |
 
-The voice files are two speech models:
+The voice files are two speech models. The small one is inside `GP++.exe` as well:
 
 | File | Model | Licence |
 |---|---|---|
 | `voice/hinglish-small-q8.bin` | [altslate/whisper-small-hinglish](https://huggingface.co/altslate/whisper-small-hinglish), `ggml-q8_0.bin` | Apache-2.0 |
 | `voice/big` | [VishalG4u/hinglish-whisper-roman](https://huggingface.co/VishalG4u/hinglish-whisper-roman), `ct2-int8` | Apache-2.0 |
 
-Both are unchanged, only the first one has another file name.
+Both are unchanged, only the first one has another file name. `tools/put_inside.py` puts it into the EXE as it is.
 
 Qt is used under the LGPL: you may replace it with your own build. All of the code that uses it is in this repository, and
 `tools/build_exe.py` makes the EXE again with whatever Qt is installed in `.venv`.

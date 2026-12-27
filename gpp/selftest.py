@@ -917,6 +917,7 @@ class Script:
         app, pad, window, s = self.app, self.hub.pad, self.app.window, self.app.speech
         self.until(lambda: app.page == "home", 4)
         self.check("the speech model is there", s.there)
+        self.result["model"] = "in the folder voice" if s.voice.ear.path.is_file() else "inside GP++.exe"
         opened, real = [], doer.P.start
         doer.P.start = lambda program: opened.append(program.name) or "new"  # nothing is really opened
         app.go("voice")
@@ -989,15 +990,16 @@ class Script:
 
         self.press("r2")
         self.until(lambda: probe.typed == "", 3)
-        self.check("the careful model is there", s.voice.scribe.there)
-        Recording.file = "noisy"  # the same sentence in a noisy room
-        self.say_it()
-        self.until(lambda: probe.typed != "", 9)
-        start, first = time.perf_counter(), probe.typed
-        self.check("a wrong word corrects itself", self.until(
-            lambda: probe.typed.lower().replace(".", "") == line + " ", 15) and first.strip() != line)
-        self.result["corrected"] = [first, probe.typed, round(time.perf_counter() - start, 1)]
-        self.whole_screen("v7-corrected")
+        if s.voice.scribe.path.exists():  # GP++.exe alone does not have the large model
+            self.check("the careful model is there", s.voice.scribe.there)
+            Recording.file = "noisy"  # the same sentence in a noisy room
+            self.say_it()
+            self.until(lambda: probe.typed != "", 9)
+            start, first = time.perf_counter(), probe.typed
+            self.check("a wrong word corrects itself", self.until(
+                lambda: probe.typed.lower().replace(".", "") == line + " ", 15) and first.strip() != line)
+            self.result["corrected"] = [first, probe.typed, round(time.perf_counter() - start, 1)]
+            self.whole_screen("v7-corrected")
 
         for file, wanted in (("tab", "Ctrl+T"), ("other", None), ("chrome", None)):
             Recording.file = file

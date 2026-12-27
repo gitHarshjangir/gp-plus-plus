@@ -28,13 +28,14 @@ nothing you say leaves your PC.
 
 ## Get it
 
-1. Download both files from the [latest release](https://github.com/gitHarshjangir/gp-plus-plus/releases/latest): `gp-plus-plus-0.8.0.zip`
-   (the program) and `gp-plus-plus-voice.zip` (the speech models, 1 GB). Without the second one everything works except speaking.
-2. Unzip both, and move the folder `voice` next to `GP++.exe`.
-3. Plug in a controller and double-click `GP++.exe`.
+1. Download the zip from the [latest release](https://github.com/gitHarshjangir/gp-plus-plus/releases/latest) (about 330 MB) and unzip it.
+2. Plug in a controller and double-click `GP++.exe`. Speaking works right away, that one file is all it needs.
 
 Windows will say "Windows protected your PC", because the program is not signed. Choose `More info`, then `Run anyway`. If you would rather
 not, you can [make the EXE yourself](#test-and-build) from the code.
+
+Optional, for about half as many wrong words: [gp-plus-plus-voice.zip](https://github.com/gitHarshjangir/gp-plus-plus/releases/download/v0.8.0/gp-plus-plus-voice.zip) (1 GB)
+holds a large speech model for `Careful listening`. Unzip it and move the folder `voice` next to `GP++.exe`.
 
 It is made for 64-bit Windows 11. Windows 10 has not been tried.
 
@@ -145,8 +146,8 @@ A new app needs one JSON file in `gpp/assets/apps` and no code.
 ## Speaking
 
 - Hold **R2**, wait until the bar says "Speak", speak, let go. The text is written where the cursor is. You send it.
-- The text appears at once (small model), and wrong words correct themselves after 3 to 5 seconds (large model). If you type or click
-  meanwhile, nothing is changed any more. `Careful listening` on the page **Voice** switches this off and saves 1 GB of memory.
+- The text appears at once. With the large model from the optional download, wrong words also correct themselves after 3 to 5 seconds. If you
+  type or click meanwhile, nothing is changed any more. `Careful listening` on the page **Voice** switches this off and saves 1 GB of memory.
 - Hold **L2 + R2** and say "open Chrome", "new tab", "volume up", "search google for react hooks".
 - With Claude, ChatGPT or Antigravity in front, "new chat", "change model", "change effort" and "change permission" work too.
 - The page **Voice** has the whole list. Switch commands off there, or add your own: write a text, open an app or a website.
@@ -172,7 +173,7 @@ py -3.14 -m venv .venv
 .venv\Scripts\python.exe -m gpp
 ```
 
-For the voice, put the folder `voice` from the release into `dist`.
+For the voice, put the folder `voice` from [gp-plus-plus-voice.zip](https://github.com/gitHarshjangir/gp-plus-plus/releases/download/v0.8.0/gp-plus-plus-voice.zip) into `dist`.
 
 ## Which file does what
 
@@ -208,6 +209,7 @@ For the voice, put the folder `voice` from the release into `dist`.
 | `tools/build_studio.py` | Works out the light of a photo studio for them (`gpp/assets/studio.npz`) |
 | `tools/build_sounds.py` | Makes every sound (`gpp/assets/sounds.npz`); none is recorded or taken from anywhere |
 | `tools/build_exe.py`, `tools/gpp.spec`, `tools/hooks/` | Makes `dist\GP++.exe` |
+| `tools/put_inside.py` | Puts the small speech model into it |
 | `tools/pack.py`, `licenses/` | Packs the EXE and the voice files for a release, each with the licences it needs |
 
 ## Test and build

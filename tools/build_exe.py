@@ -1,6 +1,8 @@
 """Builds dist/GP++.exe, one file that needs nothing installed.
 
     .venv\\Scripts\\python.exe tools\\build_exe.py
+
+The small speech model from dist/voice goes into it, so that it understands speech by itself.
 """
 
 import subprocess
@@ -16,6 +18,8 @@ from PySide6.QtGui import QColor, QGuiApplication, QImage, QLinearGradient, QPai
 from gpp import __version__
 from gpp.app import make_icon
 from gpp.decals import draw_name
+from gpp.ear import MODEL
+from tools.put_inside import put_inside
 
 BUILD = ROOT / "build"
 
@@ -87,7 +91,12 @@ def build():
     (BUILD / "version.txt").write_text(VERSION.format(v=numbers, s=__version__), encoding="utf-8")
     subprocess.run([sys.executable, "-m", "PyInstaller", str(ROOT / "tools" / "gpp.spec"), "--noconfirm",
                     "--log-level", "WARN", "--distpath", str(BUILD / "out"), "--workpath", str(BUILD)], check=True)
-    return BUILD / "out" / "GP++.exe"
+    exe, model = BUILD / "out" / "GP++.exe", ROOT / "dist" / "voice" / MODEL
+    if model.is_file():
+        put_inside(exe, model)
+    else:
+        print(model, "is not there, so this EXE only understands speech with a folder \"voice\" next to it")
+    return exe
 
 
 def main():
